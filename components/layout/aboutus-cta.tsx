@@ -23,7 +23,7 @@ export default function AboutUsCTA() {
               className={`mb-5 font-heading text-3xl font-bold leading-[1] text-neutral-300 md:text-6xl`}
             >
               Selling Quality <br />
-              <span className="bg-gradient-to-r from-blue-500 via-red-600 to-yellow-500 bg-clip-text italic text-transparent">
+              <span className="bg-gradient-to-r from-blue-500 via-red-600 to-yellow-500 bg-clip-text pr-2 font-semibold italic text-transparent">
                 Since 2013
               </span>
             </h2>
@@ -48,7 +48,7 @@ export default function AboutUsCTA() {
         <div className="overflow-hidden rounded-xl border border-neutral-700">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* ── Left — Content ── */}
-            <div className="relative flex flex-col justify-center overflow-hidden bg-neutral-800 p-8 py-10 md:px-12 dark:bg-transparent">
+            <div className="relative flex flex-col justify-center overflow-hidden bg-neutral-800 p-8 py-10 md:px-12">
               {/* Decorative ghost year — sits behind content */}
               <span
                 aria-hidden="true"
@@ -62,7 +62,7 @@ export default function AboutUsCTA() {
                 <p className="mb-8 font-content text-base italic leading-relaxed text-neutral-300">
                   For over a decade, Zima Packaging has been Maun&apos;s trusted source for quality
                   Packaging products and Food Service supplies. We believe every customer deserves
-                  reliable products and homest pricing.
+                  reliable products and honest pricing.
                 </p>
 
                 {/* Stats row */}

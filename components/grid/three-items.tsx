@@ -23,7 +23,7 @@ function ThreeItemGridItem({
         prefetch={true}
       >
         {size === 'full' && (
-          <div className="absolute right-16 top-7 z-10 h-32 w-40">
+          <div className="absolute right-3 top-4 z-10 h-32 w-40 md:right-16 md:top-7">
             <Image src="/bestseller.png" alt="best seller" fill className="object-cover" />
           </div>
         )}

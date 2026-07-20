@@ -1,8 +1,15 @@
+import { sectionHeading, topTextStyle } from '@/app/ui/custom-classes';
 import { GridTileImage } from 'components/grid/tile';
 import { getCollectionProducts } from 'lib/shopify';
 import type { Product } from 'lib/shopify/types';
 import Link from 'next/link';
-import { FaTags } from 'react-icons/fa';
+import { IconType } from 'react-icons';
+
+interface FourItemGridProps {
+  heading?: string;
+  toptext?: string;
+  icon: IconType;
+}
 
 function FourItemGridItem({
   item,
@@ -42,7 +49,7 @@ function FourItemGridItem({
   );
 }
 
-export async function FourItemGrid() {
+export async function FourItemGrid({ heading, toptext, icon: Icon }: FourItemGridProps) {
   // Collections that start with `hidden-*` are hidden from the search page.
   const homepageItems = await getCollectionProducts({
     collection: 'hidden-homepage-featured-items'
@@ -53,24 +60,18 @@ export async function FourItemGrid() {
   const [firstProduct, secondProduct, thirdProduct] = homepageItems;
 
   return (
-    <div className="w-full bg-lighter py-12 pb-14">
+    <div className="w-full py-12 pb-14">
       <div className="mx-auto max-w-7xl px-2">
         <div className="mb-4 flex items-center">
-          <div className="flex items-center border-b-2 border-red-800 pb-1 dark:border-[#facc15]/60">
-            <FaTags className="mr-2 h-6 w-6 text-red-800 dark:text-[#facc15]/60" />
-            <span
-              className={`font-heading text-sm font-semibold text-red-800 dark:text-[#facc15]/60`}
-            >
-              Specials
+          <div className="flex items-center border-b-2 border-red-800 pb-2 dark:border-[#facc15]/60">
+            <Icon className="mr-2 h-8 w-8 text-red-800 dark:text-[#facc15]/60" />
+            <span className={` ${topTextStyle} text-red-800 dark:text-[#facc15]/60`}>
+              {toptext}
             </span>
           </div>
         </div>
-        <h2
-          className={`text-txtmain mb-8 text-balance font-heading text-4xl font-bold leading-[1] sm:text-4xl lg:text-4xl`}
-        >
-          This Months Specials
-        </h2>
-        <section className="mx-auto grid max-w-7xl gap-6 md:grid-cols-4 md:grid-rows-1 lg:max-h-[calc(100vh-200px)]">
+        <h2 className={` ${sectionHeading} `}>{heading}</h2>
+        <section className="mx-auto mt-10 grid max-w-7xl gap-6 md:grid-cols-4 md:grid-rows-1 lg:max-h-[calc(100vh-200px)]">
           <FourItemGridItem size="half" item={firstProduct} priority={true} />
           <FourItemGridItem size="half" item={secondProduct} priority={true} />
           <FourItemGridItem size="half" item={thirdProduct} />

@@ -36,8 +36,8 @@ const categories = [
 export default function PromoBanner() {
   return (
     <div className="mx-auto max-w-7xl px-2 pb-0 pt-2 md:pt-10">
-      <div className="rounded-xl bg-neutral-900 dark:bg-transparent">
-        <div className="relative overflow-hidden rounded-xl border border-neutral-700 bg-gradient-to-br from-blue-900/50 via-blue-800/20 to-yellow-900/30 px-2 py-2 md:px-10 md:py-3">
+      <div className="rounded-xl bg-indigo-800 dark:bg-red-600/50">
+        <div className="relative overflow-hidden rounded-xl border border-neutral-700 bg-gradient-to-br from-blue-900/50 via-blue-800/20 to-yellow-900/50 px-2 py-2 md:px-10 md:py-3">
           {/* Ambient background glows */}
           <div className="pointer-events-none absolute -left-20 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-red-900/20 blur-3xl" />
           <div className="pointer-events-none absolute -top-8 right-24 h-48 w-48 rounded-full bg-blue-900/15 blur-3xl" />

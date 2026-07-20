@@ -49,8 +49,8 @@ button {
     --bg-darker: #faf7f0; /* darker shade of white */
     --bg-lighter: #fdfbf6; /* lighter shade of white */
     --text-muted: #737373; /* neutral-500 */
-    --text-lighter: #525252; /* neutral-600 */
-    --text-darker: #262626; /* neutral-800 */
+    --text-middle: #525252; /* neutral-600 */
+    --text-main: #262626; /* neutral-800 */
     --border: rgb(163 163 163 / 0.9);
   }
 
@@ -82,9 +82,9 @@ button {
       --chart-5: 340 75% 55%;
       --bg-darker: #121212; /* neutral-950, darker shade of black */
       --bg-lighter: #202020; /* lighter shade of black */
-      --text-muted: #6b7280; /* neutral-500 */
-      --text-lighter: #9ca3af; /* neutral-600 */
-      --text-darker: #374151; /* neutral-700 */
+      --text-muted: #737373; /* neutral-500 */
+      --text-middle: #a3a3a3; /* neutral-400 */
+      --text-main: #d4d4d4; /* neutral-300 */
       --border: #404040;
     }
   }

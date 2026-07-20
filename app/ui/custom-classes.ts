@@ -9,3 +9,7 @@ export const whiteBtn = `${btnDimensions} bg-white text-neutral-900 border borde
 export const blackBtn = `${btnDimensions} bg-neutral-900 text-white shadow-sm hover:bg-neutral-800 hover:shadow-md dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700`;
 
 export const redBtn = `${btnDimensions} bg-red-700 text-white shadow-sm hover:bg-red-600 hover:shadow-md`;
+
+export const sectionHeading = `font-heading font-bold text-txtmain md:text-4xl`;
+
+export const topTextStyle = `font-heading text-sm font-semibold`;

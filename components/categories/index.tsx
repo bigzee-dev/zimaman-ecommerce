@@ -7,8 +7,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { BiSolidCategory } from 'react-icons/bi';
+import { IoChevronForward } from 'react-icons/io5';
 import type { Collection } from 'lib/shopify/types';
-
+import { sectionHeading } from '@/app/ui/custom-classes';
 interface CategoryCarouselProps {
   collections: Collection[];
 }
@@ -63,8 +64,8 @@ export default function CategoryCarousel({ collections }: CategoryCarouselProps)
         <rect width="100%" height="100%" fill="url(#hosting-dots)" />
 
         {/* Large background circles — right side, behind image */}
-        <circle cx="78%" cy="50%" r="300" fill="white" fillOpacity="0.06" />
-        <circle cx="78%" cy="50%" r="200" fill="white" fillOpacity="0.03" />
+        <circle cx="78%" cy="50%" r="300" fill="white" fillOpacity="0.05" />
+        <circle cx="78%" cy="50%" r="200" fill="white" fillOpacity="0.02" />
 
         {/* Diagonal accent lines */}
         <div className="hidden md:block">
@@ -120,20 +121,20 @@ export default function CategoryCarousel({ collections }: CategoryCarouselProps)
       </svg>
 
       {/* Decorative rings — bottom left */}
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full border border-white/[0.1]" />
-      <div className="pointer-events-none absolute -bottom-12 -left-12 h-52 w-52 rounded-full border border-white/[0.1]" />
-      <div className="pointer-events-none absolute bottom-2 left-2 h-24 w-24 rounded-full border border-white/[0.1]" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full border border-white/[0.1]" />
+      <div className="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-full border border-white/[0.1]" />
+      <div className="pointer-events-none absolute bottom-2 left-2 h-14 w-14 rounded-full border border-white/[0.1]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 pb-10 md:px-2 lg:px-2">
         <div className="mb-4 flex w-full items-center justify-between">
           <div className="flex items-center border-b-2 border-white/80 pb-1">
             <BiSolidCategory className="mr-1.5 h-6 w-6 text-white/80" />
-            <span className="font-heading text-sm font-semibold text-white/80">Categories</span>
+            <span className={'font-heading text-sm font-semibold text-white/80'}>Categories</span>
           </div>
         </div>
 
         <div className="mb-10 flex items-center justify-between">
-          <h2 className="font-heading font-bold text-white md:text-4xl">Browse by Category</h2>
+          <h2 className={` ${sectionHeading} text-white`}>Browse by Category</h2>
           <div className="hidden space-x-2 md:flex">
             <Button
               variant="outline"
@@ -178,8 +179,8 @@ export default function CategoryCarousel({ collections }: CategoryCarouselProps)
                   />
                 )}
               </div>
-              <span className="text-center text-sm font-medium uppercase text-white/90 md:text-base">
-                {collection.title}
+              <span className="text-sans flex items-center text-center text-sm font-medium uppercase text-white/90 md:text-base">
+                {collection.title} <IoChevronForward className="ml-1 inline-block text-white/70" />
               </span>
             </Link>
           ))}

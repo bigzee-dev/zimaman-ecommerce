@@ -25,15 +25,15 @@ export default async function LinksBar() {
         height={100}
         className="absolute inset-0 h-full w-full object-cover opacity-5"
       />
-      <div className="relative z-10 mx-auto flex h-12 max-w-7xl items-center justify-between px-4 font-content md:h-16 md:px-6">
+      <div className="relative z-10 mx-auto flex h-12 max-w-7xl items-center justify-between px-4 font-content md:h-16">
         <NavigationMenu>
           <NavigationMenuList className="flex items-center gap-1 text-neutral-200 md:gap-2">
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent px-3 py-2 text-xs text-neutral-200 transition-colors hover:bg-red-700 hover:text-white focus:bg-transparent focus:text-white data-[active]:bg-transparent data-[state=open]:bg-transparent md:px-4 md:text-sm dark:text-neutral-300">
+              <NavigationMenuTrigger className="bg-transparent py-2 text-xs text-neutral-200 transition-colors hover:bg-red-700 hover:text-white focus:bg-transparent focus:text-white data-[active]:bg-transparent data-[state=open]:bg-transparent md:text-sm dark:text-neutral-300">
                 Shop by Category
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[90vw] max-w-[600px] grid-cols-2 gap-1 bg-darker p-4 md:w-[500px] lg:w-[600px]">
+                <ul className="grid w-[90vw] max-w-[600px] grid-cols-2 gap-1 bg-darker p-4 md:w-[500px] lg:w-[600px] dark:bg-neutral-800">
                   {collections.map((collection) => (
                     <li key={collection.handle}>
                       <NavigationMenuLink asChild>

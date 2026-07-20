@@ -5,7 +5,7 @@ import Image from 'next/image';
 export default function FindUs() {
   return (
     <div className="w-full bg-darker">
-      <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
         {/* ── Section Header ── */}
         <div className="flex flex-col gap-4 pb-10 md:flex-row md:items-end md:justify-between">
           <div>
@@ -13,10 +13,10 @@ export default function FindUs() {
               Visit Us In Person
             </p>
             <h2 className="text-4xl font-bold md:text-6xl">
-              <span className={`font-heding text-txt-main text-6xl font-bold`}>Find Us Here</span>
+              <span className={`text-txt-main font-heading text-6xl font-bold`}>Find Us Here</span>
             </h2>
           </div>
-          <p className="text-txtmain max-w-sm font-content text-sm leading-relaxed md:text-right">
+          <p className="max-w-sm font-content text-sm leading-relaxed text-txtmain md:text-right">
             Come check out our shop in Maun. We&apos;re in the Old Mall, near Access Bank - opposite
             CEDA and Portsway Pharmacy.
           </p>
@@ -26,8 +26,8 @@ export default function FindUs() {
         <div className="overflow-hidden rounded-xl">
           <div className="grid grid-cols-1 md:grid-cols-12">
             {/* Left — Map Image */}
-            <div className="relative col-span-7">
-              <div className="relative h-[300px] w-full md:h-full md:min-h-[460px]">
+            <div className="relative col-span-4">
+              <div className="relative h-[300px] w-full md:h-full md:min-h-[380px]">
                 <Image
                   src="/maun-map.png?height=606&width=838"
                   alt="Store location map – Old Mall, Maun"
@@ -59,10 +59,10 @@ export default function FindUs() {
             </div>
 
             {/* Right — Info Panel */}
-            <div className="relative col-span-5 flex flex-col justify-between bg-neutral-900 p-8 md:p-10 dark:bg-neutral-900/70">
+            <div className="relative col-span-8 flex flex-col justify-between bg-neutral-900 p-8 md:p-10 md:px-12 dark:bg-neutral-900/70">
               <div className="pattern-weave pointer-events-none absolute inset-0 opacity-25" />
-              <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-red-800 blur-3xl" />
-              <div className="space-y-7">
+              <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-red-800/80 blur-3xl" />
+              <div className="grid grid-cols-2 gap-y-12">
                 {/* Address */}
                 <div>
                   <p className="mb-3 font-content text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
@@ -82,34 +82,6 @@ export default function FindUs() {
                     </div>
                   </div>
                 </div>
-
-                <div className="h-px bg-neutral-800" />
-
-                {/* Contact */}
-                <div>
-                  <p className="mb-3 font-content text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
-                    Contact
-                  </p>
-                  <div className="space-y-3">
-                    <a href="tel:+26772664512" className="group flex items-center gap-3">
-                      <Phone className="h-4 w-4 flex-shrink-0 text-neutral-600 transition-colors group-hover:text-red-600" />
-                      <span className="font-content text-sm text-neutral-400 transition-colors group-hover:text-neutral-200">
-                        (267) 72664512 / 75534775
-                      </span>
-                    </a>
-                    <a
-                      href="mailto:enquiries@zimapackaging.co.bw"
-                      className="group flex items-center gap-3"
-                    >
-                      <Mail className="h-4 w-4 flex-shrink-0 text-neutral-600 transition-colors group-hover:text-red-600" />
-                      <span className="break-all font-content text-sm text-neutral-400 transition-colors group-hover:text-neutral-200">
-                        enquiries@zimapackaging.co.bw
-                      </span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="h-px bg-neutral-800" />
 
                 {/* Hours */}
                 <div>
@@ -140,6 +112,33 @@ export default function FindUs() {
                     </div>
                   </div>
                 </div>
+
+                {/* Contact */}
+                <div>
+                  {/* <div className="h-px bg-neutral-800" /> */}
+                  <p className="mb-3 font-content text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
+                    Contact
+                  </p>
+                  <div className="space-y-3">
+                    <a href="tel:+26772664512" className="group flex items-center gap-3">
+                      <Phone className="h-4 w-4 flex-shrink-0 text-neutral-600 transition-colors group-hover:text-red-600" />
+                      <span className="font-content text-sm text-neutral-400 transition-colors group-hover:text-neutral-200">
+                        (267) 72664512 / 75534775
+                      </span>
+                    </a>
+                    <a
+                      href="mailto:enquiries@zimapackaging.co.bw"
+                      className="group flex items-center gap-3"
+                    >
+                      <Mail className="h-4 w-4 flex-shrink-0 text-neutral-600 transition-colors group-hover:text-red-600" />
+                      <span className="break-all font-content text-sm text-neutral-400 transition-colors group-hover:text-neutral-200">
+                        enquiries@zimapackaging.co.bw
+                      </span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* <div className="h-px bg-neutral-800" /> */}
               </div>
 
               {/* CTA */}

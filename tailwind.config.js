@@ -63,9 +63,9 @@ module.exports = {
         foreground: 'hsl(var(--foreground))',
         darker: 'var(--bg-darker)',
         lighter: 'var(--bg-lighter)',
-        txtmain: 'var(--text-darker)',
+        txtmain: 'var(--text-main)',
         txtmuted: 'var(--text-muted)',
-        txtlight: 'var(--text-lighter)',
+        txtmid: 'var(--text-middle)',
         border: 'var(--border)',
         card: {
           DEFAULT: 'hsl(var(--card))',
