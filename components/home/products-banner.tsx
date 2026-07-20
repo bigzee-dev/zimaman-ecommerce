@@ -1,14 +1,7 @@
 import Link from 'next/link';
 import { whiteBtn, sectionHeading } from '@/app/ui/custom-classes';
 import { FaBoxOpen } from 'react-icons/fa';
-import { ArrowRight, PackageSearch, Tags, Truck } from 'lucide-react';
-
-const TICKER_ITEMS = [
-  'Shop The Full Range',
-  '500+ Products In Stock',
-  'Fast Delivery In Maun',
-  'Quality You Trust'
-];
+import { ArrowRight, PackageSearch, Truck } from 'lucide-react';
 
 export default function ProductsBanner() {
   return (
