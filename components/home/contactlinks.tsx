@@ -10,7 +10,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full scroll-mt-24 overflow-hidden py-16 sm:pb-16 sm:pt-12 dark:bg-darker"
+      className="relative w-full scroll-mt-24 overflow-hidden py-16 sm:pb-16 sm:pt-8 dark:bg-darker"
     >
       <div className="grain pointer-events-none absolute inset-0" />
 

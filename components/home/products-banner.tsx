@@ -7,11 +7,11 @@ export default function ProductsBanner() {
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-br from-red-900 via-red-800 to-red-700">
       {/* Decorative rings — top right */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/[0.3]" />
-      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/[0.3]" />
-      <div className="pointer-events-none absolute right-2 top-2 h-14 w-14 rounded-full border border-white/[0.3]" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/[0.2]" />
+      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/[0.2]" />
+      <div className="pointer-events-none absolute right-2 top-2 h-14 w-14 rounded-full border border-white/[0.2]" />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-6 py-16 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-16 pb-12 text-center">
         {/* Floating badge — fast delivery */}
         <div className="pointer-events-none absolute left-[4%] top-8 hidden -rotate-6 flex-col items-center gap-2 md:flex">
           <span className="grid h-14 w-14 place-items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm">

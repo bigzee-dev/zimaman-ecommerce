@@ -68,7 +68,7 @@ export default function CategoryCarousel({ collections }: CategoryCarouselProps)
         <circle cx="78%" cy="50%" r="200" fill="white" fillOpacity="0.02" />
 
         {/* Diagonal accent lines */}
-        <div className="hidden md:block">
+        {/* <div className="hidden md:block">
           <line
             x1="38%"
             y1="0"
@@ -96,7 +96,7 @@ export default function CategoryCarousel({ collections }: CategoryCarouselProps)
             strokeWidth="1"
             strokeOpacity="0.05"
           />
-        </div>
+        </div> */}
 
         {/* Decorative polygon — bottom right */}
         <polygon

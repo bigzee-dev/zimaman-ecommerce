@@ -55,8 +55,8 @@ export default async function HomePage() {
       <FourItemGrid heading="This Months Specials" toptext="Specials" icon={FaTags} />
       <AboutUsCTA />
       <EightItemGrid />
-      <HowToOrder />
       <EightItemGrid />
+      <HowToOrder />
       <FindUs />
       <Contact />
       <ProductsBanner />
