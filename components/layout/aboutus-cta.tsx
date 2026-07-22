@@ -16,11 +16,11 @@ export default function AboutUsCTA() {
   return (
     <section className="w-full bg-neutral-900 px-4 py-16 md:py-20 dark:bg-darker">
       <div className="mx-auto max-w-6xl">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
+        <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-8">
             {/* Heading */}
             <h2
-              className={`mb-5 font-heading text-3xl font-bold leading-[1] text-neutral-300 md:text-6xl`}
+              className={`mb-5 font-heading text-4xl font-bold leading-[1] text-neutral-300 md:text-6xl`}
             >
               Selling Quality <br />
               <span className="bg-gradient-to-r from-blue-500 via-red-600 to-yellow-500 bg-clip-text pr-2 font-semibold italic text-transparent">
@@ -29,7 +29,7 @@ export default function AboutUsCTA() {
             </h2>
           </div>
 
-          <div className="lg:col-span-4 lg:text-right">
+          <div className="mb-4 lg:col-span-4 lg:mb-0 lg:text-right">
             <div className="flex items-baseline justify-end gap-2 text-red-600">
               {[0, 1, 2, 3, 4].map((i) => (
                 <span key={i} className="font-display text-2xl leading-none">
@@ -37,7 +37,7 @@ export default function AboutUsCTA() {
                 </span>
               ))}
             </div>
-            <p className="font-display tracking-editorial mt-3 text-3xl font-medium text-neutral-400">
+            <p className="font-display tracking-editorial mt-3 flex justify-end text-3xl font-medium text-neutral-400">
               <span className="font-mono">4.9</span>
               <span className="text-ink-500"> / 5</span>
             </p>
@@ -48,7 +48,7 @@ export default function AboutUsCTA() {
         <div className="overflow-hidden rounded-xl border border-neutral-700">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* ── Left — Content ── */}
-            <div className="relative flex flex-col justify-center overflow-hidden bg-neutral-800 p-8 py-10 md:px-12">
+            <div className="relative order-2 flex flex-col justify-center overflow-hidden bg-neutral-800 p-8 py-10 md:px-12 lg:order-1">
               {/* Decorative ghost year — sits behind content */}
               <span
                 aria-hidden="true"
@@ -107,7 +107,7 @@ export default function AboutUsCTA() {
             </div>
 
             {/* ── Right — Image ── */}
-            <div className="relative min-h-[320px] lg:min-h-0">
+            <div className="relative order-1 min-h-[320px] lg:order-2 lg:min-h-0">
               <Image
                 src="/2151.jpg"
                 alt="Zima Packaging — quality products since 2013"

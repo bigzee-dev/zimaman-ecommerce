@@ -62,7 +62,7 @@ export default function FindUs() {
             <div className="relative col-span-8 flex flex-col justify-between bg-neutral-900 p-8 md:p-10 md:px-12 dark:bg-neutral-900/70">
               <div className="pattern-weave pointer-events-none absolute inset-0 opacity-25" />
               <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-red-800/80 blur-3xl" />
-              <div className="grid grid-cols-2 gap-y-12">
+              <div className="grid gap-y-12 sm:grid-cols-2">
                 {/* Address */}
                 <div>
                   <p className="mb-3 font-content text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">

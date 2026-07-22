@@ -10,6 +10,6 @@ export const blackBtn = `${btnDimensions} bg-neutral-900 text-white shadow-sm ho
 
 export const redBtn = `${btnDimensions} bg-red-700 text-white shadow-sm hover:bg-red-600 hover:shadow-md`;
 
-export const sectionHeading = `font-heading font-bold text-txtmain md:text-4xl`;
+export const sectionHeading = `font-heading font-bold text-txtmain text-3xl md:text-4xl`;
 
 export const topTextStyle = `font-heading text-sm font-semibold`;
