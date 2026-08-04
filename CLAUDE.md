@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a high-performance, server-rendered Next.js 15 e-commerce application built with the App Router, based on Vercel's Next.js Commerce template. It integrates with Shopify as a headless CMS using the Shopify Storefront API.
 
 **Tech Stack:**
+
 - Next.js 15.1.11 with App Router
 - React 19.2.1 with Server Components
 - TypeScript (strict mode enabled)
@@ -44,6 +45,7 @@ pnpm test
 ## Environment Configuration
 
 Required environment variables in `.env.local`:
+
 - `SHOPIFY_STORE_DOMAIN` - Your Shopify store domain (e.g., "yourstore.myshopify.com")
 - `SHOPIFY_STOREFRONT_ACCESS_TOKEN` - Shopify Storefront API access token
 - `SHOPIFY_REVALIDATION_SECRET` - Secret for webhook revalidation
@@ -95,6 +97,7 @@ lib/
 **1. Shopify Integration Layer (`lib/shopify/`)**
 
 All Shopify API interactions go through `lib/shopify/index.ts`, which provides:
+
 - `shopifyFetch()` - Core GraphQL fetch wrapper
 - Data reshaping functions that transform Shopify's edge/node structure into flat arrays
 - Export functions for carts, products, collections, pages, and menus
@@ -103,6 +106,7 @@ All Shopify API interactions go through `lib/shopify/index.ts`, which provides:
 **2. Server Components & Server Actions**
 
 The app heavily uses React Server Components:
+
 - Pages and layouts are Server Components by default
 - Cart actions (`components/cart/actions.ts`) use `'use server'` directive
 - Server Actions handle cart mutations (add, remove, update) and cookie management
@@ -111,6 +115,7 @@ The app heavily uses React Server Components:
 **3. Optimistic UI with Cart Context**
 
 Cart state management uses React's `useOptimistic` hook:
+
 - `CartProvider` wraps the app in `app/layout.tsx`
 - `useOptimistic` provides instant UI updates before server confirmation
 - Cart context (`components/cart/cart-context.tsx`) manages local cart state
@@ -149,12 +154,14 @@ Cart state management uses React's `useOptimistic` hook:
 ### Image Optimization
 
 Next.js Image component configured for Shopify CDN:
+
 - Formats: AVIF and WebP
 - Remote pattern: `https://cdn.shopify.com/s/files/**`
 
 ### Data Fetching Patterns
 
 When fetching from Shopify:
+
 1. Use functions from `lib/shopify/index.ts` (never call `shopifyFetch` directly from components)
 2. Products tagged with `nextjs-frontend-hidden` are automatically filtered
 3. Collections starting with `hidden-` are excluded from navigation

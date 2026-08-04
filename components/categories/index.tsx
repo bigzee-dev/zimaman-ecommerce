@@ -160,7 +160,7 @@ export default function CategoryCarousel({ collections }: CategoryCarouselProps)
         {/* Mobile: 2-column grid | md+: horizontal carousel */}
         <div
           ref={scrollContainerRef}
-          className="grid grid-cols-2 gap-6 pb-6 md:flex md:snap-x md:gap-x-12 md:overflow-x-auto md:[overflow-y:hidden] md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden"
+          className="grid grid-cols-2 gap-6 pb-6 md:flex md:snap-x md:gap-x-12 md:overflow-x-auto md:[overflow-y:hidden]"
           onScroll={checkScrollability}
         >
           {collections.map((collection) => (

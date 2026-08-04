@@ -1,20 +1,30 @@
 'use client';
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
 import { Dialog, Transition } from '@headlessui/react';
 import { ShoppingCartIcon } from '@heroicons/react/24/outline';
-import LoadingDots from 'components/loading-dots';
+// import LoadingDots from 'components/loading-dots';
 import Price from 'components/price';
-import { DEFAULT_OPTION } from 'lib/constants';
+import { DEFAULT_OPTION, PAYMENT_METHODS, type PaymentMethod } from 'lib/constants';
 import { createUrl } from 'lib/utils';
+import { getWhatsAppCheckoutUrl } from 'lib/whatsapp';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { createCartAndSetCookie, redirectToCheckout } from './actions';
+// import { useFormStatus } from 'react-dom';
+import { createCartAndSetCookie } from './actions';
+// import { redirectToCheckout } from './actions';
 import { useCart } from './cart-context';
 import CloseCart from './close-cart';
 import { DeleteItemButton } from './delete-item-button';
 import { EditItemQuantityButton } from './edit-item-quantity-button';
+import EmailCheckoutModal from './email-checkout-modal';
 import OpenCart from './open-cart';
 
 type MerchandiseSearchParams = {
@@ -24,6 +34,7 @@ type MerchandiseSearchParams = {
 export default function CartModal() {
   const { cart, updateCartItem } = useCart();
   const [isOpen, setIsOpen] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | undefined>(undefined);
   const quantityRef = useRef(cart?.totalQuantity);
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
@@ -175,7 +186,7 @@ export default function CartModal() {
                       })}
                   </ul>
                   <div className="py-4 text-sm text-neutral-500 dark:text-neutral-400">
-                    <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 dark:border-neutral-700">
+                    {/* <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 dark:border-neutral-700">
                       <p>Taxes</p>
                       <Price
                         className="text-right text-base text-black dark:text-white"
@@ -186,7 +197,7 @@ export default function CartModal() {
                     <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 pt-1 dark:border-neutral-700">
                       <p>Shipping</p>
                       <p className="text-right">Calculated at checkout</p>
-                    </div>
+                    </div> */}
                     <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 pt-1 dark:border-neutral-700">
                       <p>Total</p>
                       <Price
@@ -196,9 +207,48 @@ export default function CartModal() {
                       />
                     </div>
                   </div>
-                  <form action={redirectToCheckout}>
+                  <div className="mb-3">
+                    <label
+                      htmlFor="payment-method"
+                      className="mb-1 block text-sm text-neutral-500 dark:text-neutral-400"
+                    >
+                      Payment Method
+                    </label>
+                    <Select
+                      value={paymentMethod}
+                      onValueChange={(value) => setPaymentMethod(value as PaymentMethod)}
+                    >
+                      <SelectTrigger id="payment-method">
+                        <SelectValue placeholder="Select a payment method" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {PAYMENT_METHODS.map((method) => (
+                          <SelectItem key={method.value} value={method.value}>
+                            {method.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {/* <form action={redirectToCheckout}>
                     <CheckoutButton />
-                  </form>
+                  </form> */}
+                  <button
+                    type="button"
+                    disabled={!paymentMethod}
+                    onClick={() => {
+                      if (!paymentMethod) return;
+                      window.open(
+                        getWhatsAppCheckoutUrl(cart, paymentMethod),
+                        '_blank',
+                        'noopener,noreferrer'
+                      );
+                    }}
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] p-3 text-center text-sm font-medium text-white opacity-90 hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Checkout with WhatsApp
+                  </button>
+                  <EmailCheckoutModal cart={cart} paymentMethod={paymentMethod} />
                 </div>
               )}
             </Dialog.Panel>
@@ -209,16 +259,16 @@ export default function CartModal() {
   );
 }
 
-function CheckoutButton() {
-  const { pending } = useFormStatus();
+// function CheckoutButton() {
+//   const { pending } = useFormStatus();
 
-  return (
-    <button
-      className="block w-full rounded-full bg-blue-600 p-3 text-center text-sm font-medium text-white opacity-90 hover:opacity-100"
-      type="submit"
-      disabled={pending}
-    >
-      {pending ? <LoadingDots className="bg-white" /> : 'Proceed to Checkout'}
-    </button>
-  );
-}
+//   return (
+//     <button
+//       className="block w-full rounded-full bg-blue-600 p-3 text-center text-sm font-medium text-white opacity-90 hover:opacity-100"
+//       type="submit"
+//       disabled={pending}
+//     >
+//       {pending ? <LoadingDots className="bg-white" /> : 'Proceed to Checkout'}
+//     </button>
+//   );
+// }

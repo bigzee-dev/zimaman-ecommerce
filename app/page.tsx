@@ -53,6 +53,7 @@ export default async function HomePage() {
       <FeaturesSection />
       <CategoryCarousel collections={collections} />
       <FourItemGrid heading="This Months Specials" toptext="Specials" icon={FaTags} />
+      <FourItemGrid heading="This Months Specials" toptext="Specials" icon={FaTags} />
       <AboutUsCTA />
       <EightItemGrid />
       <EightItemGrid />

@@ -29,3 +29,14 @@ export const TAGS = {
 export const HIDDEN_PRODUCT_TAG = 'nextjs-frontend-hidden';
 export const DEFAULT_OPTION = 'Default Title';
 export const SHOPIFY_GRAPHQL_API_ENDPOINT = '/api/2023-01/graphql.json';
+
+export const PAYMENT_METHODS = [
+  { value: 'bank-transfer', label: 'Bank Transfer' },
+  { value: 'cash-on-delivery', label: 'Cash on Delivery' },
+  { value: 'swiping-on-delivery', label: 'Swiping on Delivery' },
+  { value: 'orange-money', label: 'Orange Money' },
+  { value: 'myzaka', label: 'MyZaka' },
+  { value: 'smega', label: 'Smega' }
+] as const;
+
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number]['value'];
