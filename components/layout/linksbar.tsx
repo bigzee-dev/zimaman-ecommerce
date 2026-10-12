@@ -29,17 +29,17 @@ export default async function LinksBar() {
         <NavigationMenu>
           <NavigationMenuList className="flex items-center gap-1 text-neutral-200 md:gap-2">
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent py-2 text-xs text-neutral-200 transition-colors hover:bg-red-700 hover:text-white focus:bg-transparent focus:text-white data-[active]:bg-transparent data-[state=open]:bg-transparent md:text-sm dark:text-neutral-300">
+              <NavigationMenuTrigger className="border border-neutral-300 bg-transparent px-12 py-2 text-xs text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus:bg-transparent focus:text-white data-[active]:bg-transparent data-[state=open]:bg-transparent md:text-sm dark:text-neutral-300">
                 Shop by Category
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[90vw] max-w-[600px] grid-cols-2 gap-1 bg-darker p-4 md:w-[500px] lg:w-[600px] dark:bg-neutral-800">
+                <ul className="grid w-[90vw] max-w-[600px] grid-cols-1 gap-1 bg-darker p-4 md:w-[220px] lg:w-[240px] dark:bg-neutral-800">
                   {collections.map((collection) => (
                     <li key={collection.handle}>
                       <NavigationMenuLink asChild>
                         <Link
                           href={collection.path}
-                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          className="block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                         >
                           <div className="text-sm font-medium leading-none">{collection.title}</div>
                           {collection.description && (
@@ -54,7 +54,7 @@ export default async function LinksBar() {
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
-            <NavigationMenuItem className="hidden md:flex">
+            {/* <NavigationMenuItem className="hidden md:flex">
               <Link href="#" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   <span className="px-1 text-sm text-neutral-200 transition-colors hover:text-white dark:text-neutral-300">
@@ -80,7 +80,7 @@ export default async function LinksBar() {
                   </span>
                 </NavigationMenuLink>
               </Link>
-            </NavigationMenuItem>
+            </NavigationMenuItem> */}
           </NavigationMenuList>
         </NavigationMenu>
 

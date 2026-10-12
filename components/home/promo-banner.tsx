@@ -1,37 +1,7 @@
 import Image from 'next/image';
 
-const categories = [
-  {
-    label: 'Plastic Bags',
-    style: 'border-red-600/60 bg-red-700/10 text-red-400',
-    dot: 'bg-red-500'
-  },
-  {
-    label: 'Butchery',
-    style: 'border-neutral-700 bg-neutral-800/60 text-neutral-400',
-    dot: 'bg-neutral-500'
-  },
-  {
-    label: 'Bakery',
-    style: 'border-amber-700/30 bg-amber-700/10 text-amber-500',
-    dot: 'bg-amber-500'
-  },
-  {
-    label: 'Food Service Supplies',
-    style: 'border-red-600/50 bg-red-700/10 text-red-400',
-    dot: 'bg-red-500'
-  },
-  {
-    label: 'Spices',
-    style: 'border-neutral-700 bg-neutral-800/60 text-neutral-400',
-    dot: 'bg-neutral-500'
-  },
-  {
-    label: 'Fomopaks',
-    style: 'border-amber-700/30 bg-amber-700/10 text-amber-500',
-    dot: 'bg-amber-500'
-  }
-];
+import { whiteBtn } from '@/app/ui/custom-classes';
+import Link from 'next/link';
 
 export default function PromoBanner() {
   return (
@@ -60,23 +30,14 @@ export default function PromoBanner() {
                 <span className="font-semibold text-neutral-200">15% off</span> your entire order.
               </p>
 
-              {/* Category tags */}
-              <div>
-                <p className="mb-3 font-content text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
-                  Shop across
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {categories.map((cat) => (
-                    <span
-                      key={cat.label}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-content text-xs font-medium ${cat.style}`}
-                    >
-                      <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${cat.dot}`} />
-
-                      {cat.label}
-                    </span>
-                  ))}
-                </div>
+              {/* shop now btn */}
+              <div className="mt-12">
+                <Link className={`${whiteBtn} !min-w-[200px] !py-3 !text-base`} href="/search">
+                  Shop Now{' '}
+                  <span className="ml-1.5 inline-block transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
               </div>
             </div>
 
@@ -110,29 +71,6 @@ export default function PromoBanner() {
                 <ellipse cx="140" cy="130" rx="130" ry="85" fill="url(#pb-red-glow)" />
                 <ellipse cx="200" cy="160" rx="80" ry="55" fill="url(#pb-gold-glow)" />
 
-                {/* ── Hero box — centre (red) ── */}
-                {/* <polygon points="140,16 192,42 140,68 88,42" fill="#dc2626" />
-              <polygon points="88,42 140,68 140,116 88,90" fill="#7f1d1d" />
-              <polygon points="140,68 192,42 192,90 140,116" fill="#991b1b" /> */}
-                {/* Tape cross */}
-                {/* <line
-                x1="140"
-                y1="16"
-                x2="140"
-                y2="68"
-                stroke="#fca5a5"
-                strokeWidth="1.2"
-                strokeOpacity="0.35"
-              />
-              <line
-                x1="88"
-                y1="42"
-                x2="192"
-                y2="42"
-                stroke="#fca5a5"
-                strokeWidth="1.2"
-                strokeOpacity="0.35"
-              /> */}
                 {/* Label on right face */}
                 <rect x="152" y="76" width="22" height="14" rx="1" fill="#b91c1c" />
                 <line
@@ -153,52 +91,6 @@ export default function PromoBanner() {
                   strokeWidth="0.8"
                   strokeOpacity="0.4"
                 />
-
-                {/* ── Left box — dark neutral ── */}
-                {/* <polygon points="75,106 118,128 75,150 32,128" fill="#3d3d3d" />
-              <polygon points="32,128 75,150 75,186 32,164" fill="#1c1c1c" />
-              <polygon points="75,150 118,128 118,164 75,186" fill="#2a2a2a" />
-              <line
-                x1="75"
-                y1="106"
-                x2="75"
-                y2="150"
-                stroke="#525252"
-                strokeWidth="1"
-                strokeOpacity="0.5"
-              />
-              <line
-                x1="32"
-                y1="128"
-                x2="118"
-                y2="128"
-                stroke="#525252"
-                strokeWidth="1"
-                strokeOpacity="0.5"
-              /> */}
-
-                {/* ── Right box — amber/gold ── */}
-                {/* <polygon points="205,106 248,128 205,150 162,128" fill="#a16207" />
-              <polygon points="162,128 205,150 205,186 162,164" fill="#713f12" />
-              <polygon points="205,150 248,128 248,164 205,186" fill="#854d0e" />
-              <line
-                x1="205"
-                y1="106"
-                x2="205"
-                y2="150"
-                stroke="#fbbf24"
-                strokeWidth="1"
-                strokeOpacity="0.3"
-              />
-              <line
-                x1="162"
-                y1="128"
-                x2="248"
-                y2="128"
-                stroke="#fbbf24"
-                strokeWidth="1"
-                strokeOpacity="0.3"
-              /> */}
 
                 {/* ── Discount badge ── */}
                 <circle cx="218" cy="36" r="33" fill="#dc2626" />

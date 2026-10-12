@@ -31,11 +31,30 @@ export default async function HomePage() {
         <LinksBar />
       </div>
       <PromoBanner />
-      <div className="relative w-full py-12">
+      <div className="relative hidden w-full py-12 dark:block">
         <div
           className="pattern-bg default-fade pointer-events-none"
           style={{
-            opacity: 0.3,
+            opacity: 0.5,
+            transition: 'opacity 0.5s ease-in-out'
+          }}
+        ></div>
+        <div
+          className="pattern-bg pointer-events-none"
+          style={{
+            WebkitMask: `radial-gradient(circle at 50% 50%,  rgb(15 23 42) 0%, transparent 35%)`,
+            mask: `radial-gradient(circle at 50% 50%,  rgb(15 23 42) 0%, transparent 35%)`,
+            opacity: 0
+          }}
+        ></div>
+
+        <ThreeItemGrid />
+      </div>
+      <div className="relative w-full py-12 dark:hidden">
+        <div
+          className="pattern-bg default-fade pointer-events-none"
+          style={{
+            opacity: 1,
             transition: 'opacity 0.5s ease-in-out'
           }}
         ></div>
