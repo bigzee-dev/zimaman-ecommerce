@@ -11,6 +11,7 @@ import { getCollections } from 'lib/shopify';
 import { Mail, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { CategoryIcon } from './category-icon';
 import { ContactButton } from './contact-button';
 
 export default async function LinksBar() {
@@ -33,7 +34,7 @@ export default async function LinksBar() {
                 Shop by Category
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[90vw] max-w-[600px] grid-cols-1 gap-1 bg-darker p-4 md:w-[220px] lg:w-[240px] dark:bg-neutral-800">
+                <ul className="grid w-[90vw] max-w-[600px] grid-cols-1 gap-1 bg-darker p-4 md:w-[460px] md:grid-cols-2 lg:w-[520px] dark:bg-neutral-800">
                   {collections.map((collection) => (
                     <li key={collection.handle}>
                       <NavigationMenuLink asChild>
@@ -41,9 +42,16 @@ export default async function LinksBar() {
                           href={collection.path}
                           className="block select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                         >
-                          <div className="text-sm font-medium leading-none">{collection.title}</div>
+                          <div className="flex items-center gap-2 text-sm font-medium leading-none">
+                            <CategoryIcon
+                              handle={collection.handle}
+                              title={collection.title}
+                              className="h-4 w-4 shrink-0"
+                            />
+                            {collection.title}
+                          </div>
                           {collection.description && (
-                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                            <p className="line-clamp-2 pl-6 text-sm leading-snug text-muted-foreground">
                               {collection.description}
                             </p>
                           )}

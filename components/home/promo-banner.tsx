@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export default function PromoBanner() {
   return (
-    <div className="mx-auto max-w-7xl px-2 pb-0 pt-2 md:pt-10">
+    <div className="mx-auto max-w-7xl px-2 pb-0 pt-2 md:pb-10 md:pt-10">
       <div className="rounded-xl bg-indigo-800 dark:bg-red-600/50">
         <div className="relative overflow-hidden rounded-xl border border-neutral-700 bg-gradient-to-br from-blue-900/50 via-blue-800/20 to-yellow-900/50 px-2 py-2 md:px-10 md:py-3">
           {/* Ambient background glows */}

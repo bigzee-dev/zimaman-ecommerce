@@ -5,7 +5,7 @@ import Image from 'next/image';
 export default function FindUs() {
   return (
     <div className="w-full bg-darker">
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
         {/* ── Section Header ── */}
         <div className="flex flex-col gap-4 pb-10 md:flex-row md:items-end md:justify-between">
           <div>

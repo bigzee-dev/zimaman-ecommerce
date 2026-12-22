@@ -30,12 +30,12 @@ export default function FeaturesSection() {
   ];
 
   return (
-    <div className="w-full bg-transparent pb-14 pt-4 font-content">
+    <div className="w-full bg-transparent pb-14 pt-14 font-content">
       <div className="mx-auto max-w-4xl">
         <div className="grid grid-cols-1 justify-center gap-x-8 gap-y-12 md:grid-cols-3">
           {features.map((feature, index) => (
             <div key={index} className="flex flex-col items-center gap-y-4">
-              <div className="mr-2 flex h-20 w-20 items-center justify-center rounded-full border border-border bg-lighter p-3 text-red-800 dark:border-gray-500/25 dark:text-red-600">
+              <div className="mr-2 flex h-20 w-20 items-center justify-center rounded-full border border-border bg-lighter p-3 text-neutral-700 dark:border-gray-500/25 dark:text-red-600">
                 <feature.icon size="3em" strokeWidth={1.5} />
               </div>
               <div className="text-center">

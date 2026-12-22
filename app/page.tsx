@@ -31,7 +31,8 @@ export default async function HomePage() {
         <LinksBar />
       </div>
       <PromoBanner />
-      <div className="relative hidden w-full py-12 dark:block">
+      <ThreeItemGrid />
+      {/* <div className="relative hidden w-full py-12 dark:block">
         <div
           className="pattern-bg default-fade pointer-events-none"
           style={{
@@ -48,7 +49,7 @@ export default async function HomePage() {
           }}
         ></div>
 
-        <ThreeItemGrid />
+        
       </div>
       <div className="relative w-full py-12 dark:hidden">
         <div
@@ -68,15 +69,15 @@ export default async function HomePage() {
         ></div>
 
         <ThreeItemGrid />
-      </div>
+      </div> */}
       <FeaturesSection />
       <CategoryCarousel collections={collections} />
       <FourItemGrid heading="This Months Specials" toptext="Specials" icon={FaTags} />
-      <FourItemGrid heading="This Months Specials" toptext="Specials" icon={FaTags} />
+
       <AboutUsCTA />
-      <EightItemGrid />
-      <EightItemGrid />
       <HowToOrder />
+      <EightItemGrid />
+
       <FindUs />
       <Contact />
       <ProductsBanner />

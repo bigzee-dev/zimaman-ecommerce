@@ -52,12 +52,12 @@ function FourItemGridItem({
 export async function FourItemGrid({ heading, toptext, icon: Icon }: FourItemGridProps) {
   // Collections that start with `hidden-*` are hidden from the search page.
   const homepageItems = await getCollectionProducts({
-    collection: 'hidden-homepage-featured-items'
+    collection: 'hidden-homepage-specials'
   });
 
-  if (!homepageItems[0] || !homepageItems[1] || !homepageItems[2]) return null;
+  if (!homepageItems[0] || !homepageItems[1] || !homepageItems[2] || !homepageItems[3]) return null;
 
-  const [firstProduct, secondProduct, thirdProduct] = homepageItems;
+  const [firstProduct, secondProduct, thirdProduct, fourthProduct] = homepageItems;
 
   return (
     <div className="w-full py-12 pb-14">
@@ -75,7 +75,7 @@ export async function FourItemGrid({ heading, toptext, icon: Icon }: FourItemGri
           <FourItemGridItem size="half" item={firstProduct} priority={true} />
           <FourItemGridItem size="half" item={secondProduct} priority={true} />
           <FourItemGridItem size="half" item={thirdProduct} />
-          <FourItemGridItem size="half" item={thirdProduct} />
+          <FourItemGridItem size="half" item={fourthProduct} />
           {/* <FourItemGridItem size="half" item={firstProduct} priority={true} />
           <FourItemGridItem size="half" item={secondProduct} priority={true} />
           <FourItemGridItem size="half" item={thirdProduct} />

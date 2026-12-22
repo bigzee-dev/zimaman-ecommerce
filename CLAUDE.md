@@ -204,3 +204,11 @@ When fetching from Shopify:
 - Collection pages: Add to `app/search/[collection]/`
 - Static pages: Add directly to `app/` directory
 - Use Server Components by default, add `'use client'` only when needed
+
+## Strict Instructions
+
+"Non-negotiables: package manager is pnpm, never commit to main or never touch `.env*`"
+
+"dev server: do NOT start it yourself, ask me if it's down"
+
+"Don't touch Database or do any migrations without asking"

@@ -10,26 +10,20 @@ const stats = [
   { value: '10+', label: 'Years in Business' },
   { value: '500+', label: 'Products Available' },
   { value: '2013', label: 'Est. in Maun' },
-  { value: '2014', label: 'Est. in Maunn' }
+  { value: '15%', label: 'Savings' }
 ];
 
 export default function AboutUsCTA() {
   return (
     <section className="relative w-full">
-      <Image
-        src="/14136.jpg"
-        alt="Zima Packaging — quality products since 2013"
-        fill
-        className="z-0 object-cover"
-      />
-      <div className="absolute inset-0 z-0 bg-black/65" />
-      <div className="relative z-10 px-4 py-12">
+      {/* <div className="absolute inset-0 z-0 bg-black/65" /> */}
+      <div className="relative z-10 px-4 py-12 pb-20">
         <div className="mx-auto max-w-6xl">
           <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
               {/* Heading */}
               <h2
-                className={`mb-5 font-heading text-4xl font-bold leading-[1] text-neutral-300 md:text-6xl`}
+                className={`text-ink-900 mb-5 font-heading text-3xl font-bold leading-[1] md:text-4xl`}
               >
                 Selling Quality <br />
                 <span className="bg-gradient-to-r from-blue-500 via-red-600 to-yellow-500 bg-clip-text pr-2 font-semibold italic text-transparent">
@@ -60,7 +54,7 @@ export default function AboutUsCTA() {
               <div className="relative order-2 flex flex-col justify-center overflow-hidden bg-neutral-800 p-8 py-10 md:px-12 lg:order-1">
                 <div className="relative z-10">
                   {/* Description */}
-                  <p className="mb-8 font-content text-base italic leading-relaxed text-neutral-300">
+                  <p className="mb-8 font-content text-base leading-relaxed text-neutral-300">
                     For over a decade, Zima Packaging has been Maun&apos;s trusted source for
                     quality Packaging products and Food Service supplies. We believe every customer
                     deserves reliable products and honest pricing.
@@ -83,9 +77,9 @@ export default function AboutUsCTA() {
 
                   {/* CTAs */}
                   <div className="flex flex-wrap gap-3">
-                    <Link href="/contact" className={`${redBtn}`}>
+                    {/* <Link href="/contact" className={`${redBtn}`}>
                       About Us
-                    </Link>
+                    </Link> */}
                     <Link href="/contact" className={`${transparentBtn}`}>
                       Our Products
                     </Link>
@@ -95,17 +89,23 @@ export default function AboutUsCTA() {
 
               {/* ── Right — Image ── */}
               <div className="relative order-1 flex min-h-[320px] items-center justify-center bg-black/20 lg:order-2 lg:min-h-0">
+                <Image
+                  src="/14136.jpg"
+                  alt="Zima Packaging — quality products since 2013"
+                  fill
+                  className="z-0 object-cover"
+                />
                 {/* Gradient overlays for depth */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent lg:from-black/20" />
                 {/* Stats row */}
-                <div className="grid grid-cols-2 gap-4 py-5">
+                <div className="grid grid-cols-2 gap-6 py-6">
                   {stats.map((stat) => (
                     <div
                       key={stat.label}
                       className="rounded-xl border border-neutral-400 bg-neutral-700/60 px-5 py-5 text-center backdrop-blur-md first:pl-0 last:pr-0"
                     >
-                      <p className={`font-heading text-4xl font-semibold text-neutral-200`}>
+                      <p className={`font-heading text-5xl font-semibold text-neutral-200`}>
                         {stat.value}
                       </p>
                       <p className="mt-1 font-content text-[10px] uppercase tracking-[0.15em] text-neutral-100">
