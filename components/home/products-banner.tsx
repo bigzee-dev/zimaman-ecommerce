@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { whiteBtn, sectionHeading, redBtn } from '@/app/ui/custom-classes';
+import { sectionHeading, redBtn } from '@/app/ui/custom-classes';
 import { FaBoxOpen } from 'react-icons/fa';
-import { ArrowRight, PackageSearch, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function ProductsBanner() {
   return (
