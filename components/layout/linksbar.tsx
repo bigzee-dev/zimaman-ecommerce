@@ -4,8 +4,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle
+  NavigationMenuTrigger
 } from '@/components/ui/navigation-menu';
 import { getCollections } from 'lib/shopify';
 import { Mail, Phone } from 'lucide-react';
