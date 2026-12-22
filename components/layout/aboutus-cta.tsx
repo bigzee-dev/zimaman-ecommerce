@@ -1,8 +1,8 @@
-import { lora, notoSans } from '@/app/fonts';
+import { notoSans } from '@/app/fonts';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaCheckCircle } from 'react-icons/fa';
-import { redBtn, transparentBtn } from '@/app/ui/custom-classes';
+import { transparentBtn } from '@/app/ui/custom-classes';
 
 const features = ['Proudly serving Maun and businesses across Botswana'];
 
